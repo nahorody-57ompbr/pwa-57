@@ -1205,7 +1205,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.2';
+var APP_WEB_VERSION = '2.3';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
@@ -3387,6 +3387,14 @@ function renderRefDetail(awardName){
 }
 
 // ---------- Статистика ----------
+function shortCategoryLabel(label){
+  var t = String(label || '').trim();
+  if (/^Державні нагороди$/i.test(t)) return 'Державні';
+  if (/^Нагороди від Командувача /i.test(t)) return t.replace(/^Нагороди від Командувача /i, 'Командувач ');
+  if (/^Нагороди від /i.test(t)) return t.replace(/^Нагороди від /i, 'Від ');
+  return t;
+}
+
 function wrapChartLabel(str, maxLen){
   var words = (str || '').toString().split(' ');
   var lines = [];
@@ -3709,19 +3717,20 @@ function renderStatsGeneral(data){
   statsChartCat = new Chart(document.getElementById('stats-chart-cat'), {
     type: 'bar',
     data: {
-      labels: data.categories.slice().sort(function(a,b){return b.count-a.count;}).map(function(c){ return c.label; }),
+      labels: data.categories.slice().sort(function(a,b){return b.count-a.count;}).map(function(c){ return shortCategoryLabel(c.label); }),
       datasets: [{ data: data.categories.slice().sort(function(a,b){return b.count-a.count;}).map(function(c){ return c.count; }), backgroundColor: colors.accent, borderRadius: 4 }]
     },
     options: {
       indexAxis: 'y',
       responsive: true, maintainAspectRatio: false,
+      layout: { padding: { right: 36 } },
       plugins: {
         legend: { display: false },
         datalabels: { anchor: 'end', align: 'right', color: colors.text, font: { weight: 'bold', size: 11 } }
       },
       scales: {
-        x: { ticks: { color: colors.text, font: { size: 10 } }, grid: { color: colors.grid }, grace: '10%' },
-        y: { ticks: { color: colors.text, font: { size: 10 }, autoSkip: false, callback: function(val){ return wrapChartLabel(this.getLabelForValue(val), 16); } }, grid: { display: false } }
+        x: { ticks: { color: colors.text, font: { size: 10 } }, grid: { color: colors.grid }, grace: '12%' },
+        y: { ticks: { color: colors.text, font: { size: 10 }, autoSkip: false, callback: function(val){ return wrapChartLabel(this.getLabelForValue(val), 18); } }, grid: { display: false } }
       }
     },
     plugins: [ChartDataLabels]
@@ -4036,19 +4045,20 @@ function renderStatsUnitDetail(data){
   statsChartCat = new Chart(document.getElementById('stats-chart-unit'), {
     type: 'bar',
     data: {
-      labels: data.categories.slice().sort(function(a,b){return b.count-a.count;}).map(function(c){ return c.label; }),
+      labels: data.categories.slice().sort(function(a,b){return b.count-a.count;}).map(function(c){ return shortCategoryLabel(c.label); }),
       datasets: [{ data: data.categories.slice().sort(function(a,b){return b.count-a.count;}).map(function(c){ return c.count; }), backgroundColor: colors.accent, borderRadius: 4 }]
     },
     options: {
       indexAxis: 'y',
       responsive: true, maintainAspectRatio: false,
+      layout: { padding: { right: 36 } },
       plugins: {
         legend: { display: false },
         datalabels: { anchor: 'end', align: 'right', color: colors.text, font: { weight: 'bold', size: 11 } }
       },
       scales: {
-        x: { ticks: { color: colors.text, font: { size: 10 } }, grid: { color: colors.grid }, grace: '10%' },
-        y: { ticks: { color: colors.text, font: { size: 10 }, autoSkip: false, callback: function(val){ return wrapChartLabel(this.getLabelForValue(val), 16); } }, grid: { display: false } }
+        x: { ticks: { color: colors.text, font: { size: 10 } }, grid: { color: colors.grid }, grace: '12%' },
+        y: { ticks: { color: colors.text, font: { size: 10 }, autoSkip: false, callback: function(val){ return wrapChartLabel(this.getLabelForValue(val), 18); } }, grid: { display: false } }
       }
     },
     plugins: [ChartDataLabels]
