@@ -645,10 +645,10 @@ nav.bottombar button.active .indicator{
 /* ===== 3D-стиль (веб 2.4): шапка, головний екран, нижня навігація =====
    Лише тіні, градієнти й кромки, без blur/backdrop-filter, щоб не гальмувати прокрутку. */
 :root{
-  --card-hi:#262519;
-  --card-mid:#1D1C18;
+  --card-hi:#282725;
+  --card-mid:#1E1D1B;
   --card-lo:#171612;
-  --edge-hi:rgba(255,236,170,0.07);
+  --edge-hi:rgba(255,255,255,0.08);
   --sh-card:0 1px 0 rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.45);
   --sh-press:inset 0 2px 4px rgba(0,0,0,.55), 0 1px 0 rgba(255,236,170,.06);
   --well-bg:linear-gradient(180deg,#10100c 0%,#1B1A15 100%);
@@ -657,7 +657,7 @@ nav.bottombar button.active .indicator{
   --btn-lo:#C96A00;
   --btn-edge:#8A4700;
   --trident-fx:drop-shadow(0 2px 2px rgba(0,0,0,.65)) drop-shadow(0 -1px 0 rgba(255,255,255,.14));
-  --head-hi:#2D2C23;
+  --head-hi:#2B2A28;
 }
 html[data-theme="light"]{
   --card-hi:#F3F0E5;
@@ -1301,7 +1301,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.5';
+var APP_WEB_VERSION = '2.6';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
