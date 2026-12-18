@@ -641,6 +641,111 @@ nav.bottombar button.active .indicator{
   background:var(--surface-2);border:1px dashed var(--border);border-radius:var(--radius);
   padding:12px 14px;font-size:12px;color:var(--text-secondary);margin-bottom:14px;line-height:1.5;
 }
+
+/* ===== 3D-стиль (веб 2.4): шапка, головний екран, нижня навігація =====
+   Лише тіні, градієнти й кромки, без blur/backdrop-filter, щоб не гальмувати прокрутку. */
+:root{
+  --card-hi:#2B2A22;
+  --card-mid:#1D1C18;
+  --card-lo:#151410;
+  --edge-hi:rgba(255,236,170,0.11);
+  --sh-card:0 1px 0 rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.45);
+  --sh-press:inset 0 2px 4px rgba(0,0,0,.55), 0 1px 0 rgba(255,236,170,.06);
+  --well-bg:linear-gradient(180deg,#10100c 0%,#1B1A15 100%);
+  --well-sh:inset 0 2px 5px rgba(0,0,0,.7), 0 1px 0 rgba(255,236,170,.07);
+  --btn-hi:#FFAE2E;
+  --btn-lo:#C96A00;
+  --btn-edge:#8A4700;
+  --trident-fx:drop-shadow(0 2px 2px rgba(0,0,0,.65)) drop-shadow(0 -1px 0 rgba(255,255,255,.14));
+  --head-hi:#34332B;
+}
+html[data-theme="light"]{
+  --card-hi:#F8F5EB;
+  --card-mid:#EAE6D6;
+  --card-lo:#DCD7C2;
+  --edge-hi:rgba(255,255,255,.85);
+  --sh-card:0 1px 0 rgba(120,110,60,.25), 0 5px 12px rgba(70,60,15,.18);
+  --sh-press:inset 0 2px 4px rgba(70,60,15,.25), 0 1px 0 rgba(255,255,255,.7);
+  --well-bg:linear-gradient(180deg,#D3CEB8 0%,#E4E0CF 100%);
+  --well-sh:inset 0 2px 4px rgba(70,60,15,.28), 0 1px 0 rgba(255,255,255,.8);
+  --btn-hi:#FFB43D;
+  --btn-lo:#D77C00;
+  --btn-edge:#9C5500;
+  --trident-fx:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 -1px 0 rgba(0,0,0,.18));
+  --head-hi:#FBF9F0;
+}
+
+/* Шапка: опуклий пояс із золотою кромкою, що світиться */
+header.topbar{
+  position:relative;z-index:5;
+  background:linear-gradient(180deg, var(--head-hi) 0%, var(--header-grad-a) 38%, var(--header-grad-b) 100%);
+  box-shadow:inset 0 1px 0 var(--edge-hi), 0 2px 9px rgba(223,126,1,.38), 0 7px 16px rgba(0,0,0,.4);
+}
+header.topbar .emblem img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
+html:not([data-theme="light"]) header.topbar h1{text-shadow:0 2px 2px rgba(0,0,0,.65);}
+
+/* Картки, плитки, рядки головного екрана: об'ємні, з кромкою зверху */
+#screen-home .card,
+#screen-home .tile,
+#screen-home .row-card{
+  background:linear-gradient(180deg, var(--card-hi) 0%, var(--card-mid) 46%, var(--card-lo) 100%);
+  border:1px solid var(--border-soft);
+  border-top-color:var(--edge-hi);
+  border-radius:12px;
+  box-shadow:inset 0 1px 0 var(--edge-hi), var(--sh-card);
+}
+#screen-home .tile,
+#screen-home .row-card{transition:transform .08s ease, box-shadow .08s ease;}
+#screen-home .tile:active,
+#screen-home .row-card:active{transform:translateY(1px);box-shadow:var(--sh-press);}
+
+/* Іконки: втиснуті «гнізда» (у плитках гніздо створює сам svg) */
+#screen-home .tile svg{
+  width:36px;height:36px;padding:7px;border-radius:9px;
+  background:var(--well-bg);box-shadow:var(--well-sh);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));
+}
+#screen-home .row-card .icon-wrap,
+#screen-home .info-card .icon-wrap{
+  background:var(--well-bg);box-shadow:var(--well-sh);border-radius:9px;
+}
+#screen-home .row-card .icon-wrap svg,
+#screen-home .info-card .icon-wrap svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));}
+
+/* Тризуб у вітанні: рельєф замість пласкої плями */
+#screen-home .welcome-trident{filter:var(--trident-fx);}
+#screen-home .welcome-trident .watermark{opacity:0.2;}
+
+/* Поле пошуку: заглиблене */
+#screen-home .search-input-row{
+  background:var(--well-bg);
+  border:1px solid rgba(0,0,0,.45);
+  border-bottom-color:var(--edge-hi);
+  border-radius:10px;
+  box-shadow:var(--well-sh);
+}
+
+/* Кнопка «Пошук»: випукла, з бліком, при натисканні вдавлюється */
+#screen-home .btn-primary{
+  background:linear-gradient(180deg, var(--btn-hi) 0%, var(--zoloto) 48%, var(--btn-lo) 100%);
+  border-radius:10px;
+  text-shadow:0 1px 1px rgba(90,40,0,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(120,50,0,.3), 0 3px 0 var(--btn-edge), 0 8px 14px rgba(0,0,0,.4);
+  transition:transform .07s ease, box-shadow .07s ease;
+}
+#screen-home .btn-primary:active{
+  background:linear-gradient(180deg, var(--zoloto) 0%, var(--btn-lo) 100%);
+  transform:translateY(2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(120,50,0,.3), 0 1px 0 var(--btn-edge), 0 3px 6px rgba(0,0,0,.35);
+}
+
+/* Нижня навігація: панель з тінню вгору, активна іконка світиться */
+nav.bottombar{
+  background:linear-gradient(180deg, var(--card-hi) 0%, var(--card-lo) 100%);
+  border-top:1px solid var(--edge-hi);
+  box-shadow:0 -6px 14px rgba(0,0,0,.35);
+}
+nav.bottombar button.active svg{filter:drop-shadow(0 0 5px rgba(223,126,1,.6));}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -1205,7 +1310,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.3';
+var APP_WEB_VERSION = '2.4';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
