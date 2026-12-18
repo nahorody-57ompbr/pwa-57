@@ -659,8 +659,8 @@ nav.bottombar button.active .indicator{
   --fx-head:0 2px 10px rgba(223,126,1,.42), 0 10px 20px rgba(0,0,0,.55);
   --fx-nav-bg:linear-gradient(180deg, #25211A 0%, #14120E 100%);
   --fx-nav:0 -8px 16px rgba(0,0,0,.40);
-  --fx-trident-fill:#474641;
-  --fx-trident:drop-shadow(-1px -1px 0 rgba(255,255,255,.18)) drop-shadow(2px 3px 3px rgba(0,0,0,.80));
+  --fx-trident-fill:#2D2A25;
+  --fx-trident:drop-shadow(-1px -1px 0 rgba(255,255,255,.14)) drop-shadow(1px 2px 2px rgba(0,0,0,.70));
 }
 html[data-theme="light"]{
   --fx-top:#FAF7EC;
@@ -676,8 +676,8 @@ html[data-theme="light"]{
   --fx-head:0 2px 9px rgba(243,146,0,.32), 0 8px 16px rgba(70,60,15,.22);
   --fx-nav-bg:linear-gradient(180deg, #F6F2E6 0%, #DDD8C3 100%);
   --fx-nav:0 -6px 14px rgba(70,60,15,.16);
-  --fx-trident-fill:#DDD9CB;
-  --fx-trident:drop-shadow(-1px -1px 0 rgba(255,255,255,.80)) drop-shadow(1px 2px 2px rgba(70,60,15,.20));
+  --fx-trident-fill:#E8E4D5;
+  --fx-trident:drop-shadow(-1px -1px 0 rgba(255,255,255,.90)) drop-shadow(1px 2px 2px rgba(70,60,15,.24));
 }
 
 /* Шапка: блискучий верх, темний низ, золоте світіння під лінією */
@@ -713,7 +713,11 @@ html:not([data-theme="light"]) header.topbar h1{text-shadow:0 2px 2px rgba(0,0,0
 
 /* Тризуб: рельєф (прозорість без змін) */
 #screen-home .welcome-trident{filter:var(--fx-trident);}
-#screen-home .welcome-trident .watermark{opacity:1;color:var(--fx-trident-fill);}
+#screen-home .welcome-trident .watermark{
+  opacity:1;color:var(--fx-trident-fill);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 100%);
+  mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 100%);
+}
 
 /* Поле пошуку: заглиблене */
 #screen-home .search-input-row{
@@ -1308,7 +1312,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.13';
+var APP_WEB_VERSION = '2.14';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
