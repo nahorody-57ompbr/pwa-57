@@ -919,6 +919,70 @@ html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px
 
 /* Свічення активної іконки навігації в кольорі акценту */
 nav.bottombar button.active svg{filter:drop-shadow(0 0 5px var(--fx-glow));}
+
+
+/* ===== R1 «Стримана ієрархія» (веб 2.17): головна картка виділена, решта тихіші; тонкі контури, легка типографіка ===== */
+:root{
+  --fx-top:#1E1D19; --fx-mid:#191815; --fx-bot:#161512;
+  --fx-card:inset 0 1px 0 rgba(255,240,200,.06), 0 8px 20px rgba(0,0,0,.38);
+  --fx-flat:inset 0 1px 0 rgba(255,240,200,.05), 0 5px 12px rgba(0,0,0,.30);
+  --fx-hair:rgba(184,146,74,.14);
+  --fx-hero-bg:linear-gradient(180deg,#27241E 0%,#171613 100%);
+  --fx-hero-border:rgba(184,146,74,.34);
+  --fx-hero-top:rgba(255,236,190,.24);
+  --fx-hero-sh:inset 0 1px 0 rgba(255,240,200,.10), 0 12px 26px rgba(0,0,0,.45);
+  --fx-app-bg:radial-gradient(130% 50% at 50% 0%, #1B1A16 0%, var(--bg) 65%);
+}
+html[data-theme="light"]{
+  --fx-flat:inset 0 1px 0 var(--fx-edge), 0 1px 2px rgba(70,60,15,.16), 0 4px 10px rgba(70,60,15,.12);
+  --fx-hair:rgba(156,116,43,.22);
+  --fx-hero-bg:linear-gradient(180deg,#FFFDF5 0%,#F0ECDD 100%);
+  --fx-hero-border:rgba(156,116,43,.38);
+  --fx-hero-top:rgba(255,255,255,.95);
+  --fx-hero-sh:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 3px rgba(70,60,15,.18), 0 12px 24px rgba(70,60,15,.20);
+  --fx-app-bg:radial-gradient(130% 50% at 50% 0%, #FDFBF3 0%, var(--bg) 65%);
+}
+#app{background:var(--fx-app-bg);}
+
+/* Картки: тонкий контур, радіус 14; другорядні (плитки, рядки, «Довідково») мають легшу тінь */
+#screen-home .card,
+#screen-stats .card,
+#screen-more .card,
+#screen-home .tile,
+#screen-stats .tile,
+#screen-more .tile,
+#screen-home .row-card,
+#screen-stats .row-card,
+#screen-more .row-card{
+  border-color:var(--fx-hair);
+  border-top-color:var(--fx-edge);
+  border-radius:14px;
+  box-shadow:var(--fx-card);
+}
+#screen-home .tile,
+#screen-stats .tile,
+#screen-more .tile,
+#screen-home .row-card,
+#screen-stats .row-card,
+#screen-more .row-card,
+#screen-home .info-card,
+#screen-stats .info-card,
+#screen-more .info-card{box-shadow:var(--fx-flat);}
+#screen-home .welcome-card{
+  background:var(--fx-hero-bg);
+  border-color:var(--fx-hero-border);
+  border-top-color:var(--fx-hero-top);
+  box-shadow:var(--fx-hero-sh);
+}
+
+/* Типографіка: легша вага, розрядка */
+.card-title{font-size:12px;font-weight:600;letter-spacing:.14em;}
+.welcome-card .eyebrow{font-weight:500;letter-spacing:.16em;}
+#screen-home .welcome-card h2{font-weight:600;letter-spacing:.01em;}
+#screen-home .tile .tile-title,
+#screen-home .row-card .row-title{font-weight:600;letter-spacing:.04em;}
+header.topbar h1{letter-spacing:.07em;}
+header.topbar p{letter-spacing:.09em;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -1483,7 +1547,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.16';
+var APP_WEB_VERSION = '2.17';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
