@@ -748,6 +748,103 @@ nav.bottombar{
   box-shadow:var(--fx-nav);
 }
 nav.bottombar button.active svg{filter:drop-shadow(0 0 6px rgba(223,126,1,.60));}
+
+
+/* ===== 3D-стиль для «Статистики» та «Налаштувань» (веб 2.15). Додати інший екран = додати його id у ці селектори. ===== */
+:root{
+  --fx-key-sh:inset 0 1px 0 var(--fx-edge), inset 0 -2px 0 rgba(0,0,0,.35), 0 2px 0 rgba(0,0,0,.65), 0 5px 9px rgba(0,0,0,.45);
+  --fx-key-press:inset 0 2px 4px rgba(0,0,0,.60), 0 1px 0 rgba(255,205,120,.06);
+  --fx-gloss:linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 48%, rgba(0,0,0,0) 52%, rgba(0,0,0,.26) 100%);
+  --fx-key-on:inset 0 1px 0 rgba(255,230,170,.50), inset 0 -2px 0 rgba(0,0,0,.22), 0 3px 0 var(--fx-btn-edge), 0 7px 11px rgba(0,0,0,.42);
+}
+html[data-theme="light"]{
+  --fx-key-sh:inset 0 1px 0 var(--fx-edge), 0 1px 2px rgba(70,60,15,.22), 0 4px 8px rgba(70,60,15,.14);
+  --fx-key-press:inset 0 2px 4px rgba(70,60,15,.28), 0 1px 0 rgba(255,255,255,.7);
+  --fx-key-on:inset 0 1px 0 rgba(255,235,190,.60), inset 0 -2px 0 rgba(0,0,0,.14), 0 3px 0 var(--fx-btn-edge), 0 6px 10px rgba(70,60,15,.25);
+}
+
+/* Картки та рядки */
+#screen-stats .card,
+#screen-more .card,
+#screen-stats .row-card,
+#screen-more .row-card{
+  background:linear-gradient(180deg, var(--fx-top) 0%, var(--fx-mid) 50%, var(--fx-bot) 100%);
+  border-top-color:var(--fx-edge);
+  border-radius:12px;
+  box-shadow:var(--fx-card);
+}
+#screen-stats .row-card,
+#screen-more .row-card{transition:transform .08s ease, box-shadow .08s ease;}
+#screen-stats .row-card:active,
+#screen-more .row-card:active{transform:translateY(2px);box-shadow:var(--fx-press);}
+#screen-stats .row-card .icon-wrap,
+#screen-more .row-card .icon-wrap{background:transparent;}
+#screen-stats .row-card .icon-wrap svg,
+#screen-more .row-card .icon-wrap svg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));}
+
+/* Кнопка «назад», чипи років, вкладки, перемикачі: випуклі «клавіші» */
+#screen-stats .back-btn,
+#screen-more .back-btn,
+#screen-stats .stats-chip,
+#screen-more .stats-chip,
+#screen-stats .stats-tab,
+#screen-more .stats-tab,
+#screen-stats .theme-btn,
+#screen-more .theme-btn,
+#screen-stats .btn-outline,
+#screen-more .btn-outline{
+  background:linear-gradient(180deg, var(--fx-top) 0%, var(--fx-mid) 55%, var(--fx-bot) 100%);
+  border-top-color:var(--fx-edge);
+  box-shadow:var(--fx-key-sh);
+  transition:transform .07s ease, box-shadow .07s ease;
+}
+#screen-stats .back-btn:active,
+#screen-more .back-btn:active,
+#screen-stats .stats-chip:active,
+#screen-more .stats-chip:active,
+#screen-stats .stats-tab:active,
+#screen-more .stats-tab:active,
+#screen-stats .theme-btn:active,
+#screen-more .theme-btn:active,
+#screen-stats .btn-outline:active,
+#screen-more .btn-outline:active{transform:translateY(2px);box-shadow:var(--fx-key-press);}
+
+/* Активні клавіші: глянцевий помаранчевий, як кнопка «Пошук» */
+#screen-stats .stats-chip.active,
+#screen-more .stats-chip.active,
+#screen-stats .stats-tab.active,
+#screen-more .stats-tab.active,
+#screen-stats .theme-btn.active,
+#screen-more .theme-btn.active{
+  background:var(--fx-gloss), var(--zoloto);
+  text-shadow:0 1px 1px rgba(90,40,0,.45);
+  box-shadow:var(--fx-key-on);
+}
+#screen-stats .stats-chip.active:active,
+#screen-more .stats-chip.active:active,
+#screen-stats .stats-tab.active:active,
+#screen-more .stats-tab.active:active,
+#screen-stats .theme-btn.active:active,
+#screen-more .theme-btn.active:active{
+  transform:translateY(2px);
+  box-shadow:inset 0 2px 0 rgba(255,230,170,.30), 0 1px 0 var(--fx-btn-edge), 0 3px 6px rgba(0,0,0,.35);
+}
+
+/* Чипи в горизонтальній стрічці: місце під тінь без зміни загальної висоти */
+#screen-stats .stats-year-row{padding-bottom:6px;margin-bottom:10px;}
+
+/* Заглиблені поля: список вибору та поля вводу (стрілка списку лишається) */
+#screen-stats .stats-select,
+#screen-more .stats-select{box-shadow:var(--fx-well);}
+#screen-stats .search-input-row,
+#screen-more .search-input-row{box-shadow:var(--fx-well);border-radius:8px;}
+
+/* Чипи років: тіні вкладаються у відступ стрічки (інакше обрізаються краєм прокрутки) */
+#screen-stats .stats-chip{box-shadow:inset 0 1px 0 var(--fx-edge), 0 2px 0 rgba(0,0,0,.65), 0 3px 4px rgba(0,0,0,.35);}
+#screen-stats .stats-chip.active{box-shadow:inset 0 1px 0 rgba(255,230,170,.50), inset 0 -2px 0 rgba(0,0,0,.22), 0 3px 0 var(--fx-btn-edge), 0 4px 3px rgba(0,0,0,.30);}
+html[data-theme="light"] #screen-stats .stats-chip{box-shadow:inset 0 1px 0 var(--fx-edge), 0 1px 2px rgba(70,60,15,.24), 0 3px 4px rgba(70,60,15,.12);}
+html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px 0 rgba(255,235,190,.60), inset 0 -2px 0 rgba(0,0,0,.14), 0 3px 0 var(--fx-btn-edge), 0 4px 3px rgba(70,60,15,.22);}
+#screen-stats .stats-chip:active{transform:translateY(2px);}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -1312,7 +1409,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.14';
+var APP_WEB_VERSION = '2.15';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
