@@ -1122,6 +1122,20 @@ html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px
   --fx-trident-fill:#211C19;
   --fx-app-bg:var(--bg);
 }
+
+/* ===== Акцент «B» (веб 2.22): глибший помаранчевий, підібраний на телефоні; без свічення під кнопкою ===== */
+:root{
+  --zoloto:#E8620A;
+  --zoloto-bright:#F7741B;
+  --zoloto-on:#140A02;
+  --fx-b1:#F7741B; --fx-b2:#E8620A; --fx-b3:#D4570A;
+  --fx-btn-glow:inset 0 1px 0 rgba(255,225,190,.35), 0 8px 14px rgba(0,0,0,.40);
+  --fx-key-on:inset 0 1px 0 rgba(255,225,190,.35), 0 3px 6px rgba(0,0,0,.40);
+  --fx-glow:rgba(232,98,10,.35);
+  --fx-head:0 0 10px rgba(232,98,10,.40), 0 6px 14px rgba(0,0,0,.50);
+  --fx-hero-border:rgba(232,98,10,.55);
+  --fx-hero-top:rgba(232,98,10,.70);
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -1259,7 +1273,7 @@ html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px
 
     <!-- HOME -->
     <section class="screen active" id="screen-home">
-      <div class="card" id="update-banner" style="display:none;border-color:var(--zoloto);background:rgba(255,106,0,0.12);align-items:flex-start;gap:12px;">
+      <div class="card" id="update-banner" style="display:none;border-color:var(--zoloto);background:rgba(232,98,10,0.12);align-items:flex-start;gap:12px;">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--zoloto)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:0;"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5 5-5"/><path d="M12 4v12"/></svg>
         <div style="flex:1;min-width:0;">
           <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:var(--text-primary);">Вийшла нова версія застосунку</p>
@@ -1686,7 +1700,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.21';
+var APP_WEB_VERSION = '2.22';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
@@ -3828,7 +3842,7 @@ function renderRefDetail(awardName){
 
     if (data.conditions) {
       var condBox = document.createElement('div');
-      condBox.style.cssText = 'margin-top:14px;padding:10px 12px;border:1px solid var(--zoloto);border-radius:10px;background:rgba(255,106,0,.12);';
+      condBox.style.cssText = 'margin-top:14px;padding:10px 12px;border:1px solid var(--zoloto);border-radius:10px;background:rgba(232,98,10,.12);';
       var condTitle = document.createElement('p');
       condTitle.className = 'card-title';
       condTitle.style.cssText = 'margin:0 0 4px;color:var(--zoloto);';
@@ -3996,7 +4010,7 @@ function statsChartColors(){
   var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
   return {
     text: isDark ? '#F1F0EC' : '#1F1F1F',
-    accent: isDark ? '#FF6A00' : '#E8650A',
+    accent: isDark ? '#E8620A' : '#E8650A',
     grid: isDark ? 'rgba(240,238,230,0.08)' : 'rgba(31,31,31,0.08)'
   };
 }
