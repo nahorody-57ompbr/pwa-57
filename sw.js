@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nagorody-57ompbr-2.18';
+const CACHE_NAME = 'nagorody-57ompbr-2.19';
 const APP_SHELL = [
   './index.html',
   './manifest.json',
