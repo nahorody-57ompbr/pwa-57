@@ -1079,6 +1079,25 @@ html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px
   --fx-trident-fill:#2A3038;
   --fx-app-bg:radial-gradient(120% 40% at 50% 0%, rgba(240,120,18,.09) 0%, rgba(240,120,18,0) 60%), radial-gradient(100% 26% at 50% 94%, rgba(240,100,10,.09) 0%, rgba(240,100,10,0) 70%), var(--bg);
 }
+
+/* ===== Повернення оригінальної гами (веб 2.20): усі неоранжеві кольори як у початковій версії; помаранчевий акцент і світіння без змін ===== */
+:root{
+  --header-grad-a:#25251D;
+  --header-grad-b:#1A1B17;
+  --zoloto-muted:#A79A5B;
+  --bg:#151614;
+  --surface-1:#1D1C18;
+  --surface-2:#24231C;
+  --border:rgba(150,140,80,0.25);
+  --border-soft:rgba(150,140,80,0.18);
+  --text-secondary:#A8A8A4;
+  --fx-top:#2A2620; --fx-mid:#1E1C18; --fx-bot:#151410;
+  --fx-edge:rgba(255,225,170,.10);
+  --fx-hair:rgba(150,140,80,.20);
+  --fx-nav-bg:linear-gradient(180deg, #25211A 0%, #14120E 100%);
+  --fx-hero-bg:linear-gradient(180deg,#2B2720 0%,#181713 100%);
+  --fx-trident-fill:#2D2A25;
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -1643,7 +1662,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.19';
+var APP_WEB_VERSION = '2.20';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
