@@ -845,6 +845,80 @@ html[data-theme="light"]{
 html[data-theme="light"] #screen-stats .stats-chip{box-shadow:inset 0 1px 0 var(--fx-edge), 0 1px 2px rgba(70,60,15,.24), 0 3px 4px rgba(70,60,15,.12);}
 html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px 0 rgba(255,235,190,.60), inset 0 -2px 0 rgba(0,0,0,.14), 0 3px 0 var(--fx-btn-edge), 0 4px 3px rgba(70,60,15,.22);}
 #screen-stats .stats-chip:active{transform:translateY(2px);}
+
+/* ===== Палітра «Матова бронза» (веб 2.16): стримані метали замість яскравого помаранчевого, матові поверхні, м'які тіні ===== */
+:root{
+  --zoloto:#B8924A;
+  --zoloto-bright:#CFAA62;
+  --zoloto-muted:#9C8A5A;
+  --zoloto-on:#1A1409;
+  --bg:#0F0F0D;
+  --surface-1:#181714;
+  --surface-2:#1F1E1A;
+  --header-grad-a:#1E1D19;
+  --header-grad-b:#141411;
+  --border:rgba(184,146,74,.22);
+  --border-soft:rgba(184,146,74,.14);
+  --fx-top:#24231F;
+  --fx-mid:#181714;
+  --fx-bot:#100F0D;
+  --fx-edge:rgba(255,236,190,.10);
+  --fx-card:inset 0 1px 0 var(--fx-edge), 0 1px 0 rgba(0,0,0,.5), 0 10px 24px rgba(0,0,0,.45);
+  --fx-press:inset 0 2px 5px rgba(0,0,0,.55);
+  --fx-well:inset 0 2px 5px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.04);
+  --fx-b1:#D2AE6A; --fx-b2:#B8924A; --fx-b3:#8E6D30;
+  --fx-btn-edge:#6E5222;
+  --fx-btn-glow:inset 0 1px 0 rgba(255,245,215,.40), inset 0 -1px 0 rgba(0,0,0,.30), 0 1px 0 rgba(0,0,0,.6), 0 8px 16px rgba(0,0,0,.45);
+  --fx-gloss:linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 60%, rgba(0,0,0,.16) 100%);
+  --fx-key-sh:inset 0 1px 0 var(--fx-edge), 0 1px 0 rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.40);
+  --fx-key-on:inset 0 1px 0 rgba(255,245,215,.40), inset 0 -1px 0 rgba(0,0,0,.28), 0 1px 0 rgba(0,0,0,.6), 0 5px 10px rgba(0,0,0,.40);
+  --fx-key-press:inset 0 2px 4px rgba(0,0,0,.55);
+  --fx-glow:rgba(184,146,74,.35);
+  --fx-head:0 1px 8px var(--fx-glow), 0 8px 18px rgba(0,0,0,.50);
+  --fx-nav-bg:linear-gradient(180deg, #24231F 0%, #100F0D 100%);
+  --fx-nav:0 -8px 16px rgba(0,0,0,.40);
+  --fx-trident-fill:#26241F;
+  --fx-trident:drop-shadow(-1px -1px 0 rgba(255,255,255,.10)) drop-shadow(1px 2px 2px rgba(0,0,0,.65));
+}
+html[data-theme="light"]{
+  --zoloto:#9C742B;
+  --zoloto-bright:#B38A3C;
+  --zoloto-on:#1A1409;
+  --fx-b1:#D4B06C; --fx-b2:#BD9648; --fx-b3:#96722E;
+  --fx-btn-edge:#7A5A22;
+  --fx-btn-glow:inset 0 1px 0 rgba(255,245,215,.55), inset 0 -1px 0 rgba(0,0,0,.20), 0 1px 0 rgba(70,50,10,.45), 0 8px 16px rgba(70,60,15,.25);
+  --fx-gloss:linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 60%, rgba(0,0,0,.14) 100%);
+  --fx-key-on:inset 0 1px 0 rgba(255,245,215,.55), inset 0 -1px 0 rgba(0,0,0,.16), 0 1px 0 rgba(70,50,10,.45), 0 4px 8px rgba(70,60,15,.25);
+  --fx-glow:rgba(156,116,43,.30);
+  --fx-head:0 1px 8px var(--fx-glow), 0 8px 16px rgba(70,60,15,.20);
+}
+
+/* Кнопка «Пошук»: матовий метал замість глянцевого помаранчевого, темний текст */
+#screen-home .btn-primary{
+  background-image:linear-gradient(180deg, var(--fx-b1) 0%, var(--fx-b2) 55%, var(--fx-b3) 100%);
+  background-color:var(--zoloto);
+  color:var(--zoloto-on);
+  text-shadow:0 1px 0 rgba(255,255,255,.25);
+  box-shadow:var(--fx-btn-glow);
+}
+#screen-home .btn-primary:active{
+  background-image:linear-gradient(180deg, var(--fx-b3), var(--fx-b3));
+  transform:translateY(1px);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.45);
+}
+
+/* Активні клавіші статистики й налаштувань: без товстого борту */
+#screen-stats .stats-chip.active{box-shadow:inset 0 1px 0 rgba(255,245,215,.40), 0 1px 0 rgba(0,0,0,.6), 0 3px 4px rgba(0,0,0,.30);}
+html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px 0 rgba(255,245,215,.55), 0 1px 0 rgba(70,50,10,.45), 0 3px 4px rgba(70,60,15,.22);}
+#screen-stats .stats-chip.active,
+#screen-stats .stats-tab.active,
+#screen-more .theme-btn.active,
+#screen-stats .theme-btn.active{text-shadow:0 1px 0 rgba(255,255,255,.22);}
+#screen-stats .stats-tab.active:active,
+#screen-more .theme-btn.active:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.45), 0 1px 0 rgba(0,0,0,.45);}
+
+/* Свічення активної іконки навігації в кольорі акценту */
+nav.bottombar button.active svg{filter:drop-shadow(0 0 5px var(--fx-glow));}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -982,7 +1056,7 @@ html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px
 
     <!-- HOME -->
     <section class="screen active" id="screen-home">
-      <div class="card" id="update-banner" style="display:none;border-color:var(--zoloto);background:rgba(243,146,0,0.12);align-items:flex-start;gap:12px;">
+      <div class="card" id="update-banner" style="display:none;border-color:var(--zoloto);background:rgba(184,146,74,0.14);align-items:flex-start;gap:12px;">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--zoloto)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:0;"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5 5-5"/><path d="M12 4v12"/></svg>
         <div style="flex:1;min-width:0;">
           <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:var(--text-primary);">Вийшла нова версія застосунку</p>
@@ -1409,7 +1483,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.15';
+var APP_WEB_VERSION = '2.16';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
@@ -3551,7 +3625,7 @@ function renderRefDetail(awardName){
 
     if (data.conditions) {
       var condBox = document.createElement('div');
-      condBox.style.cssText = 'margin-top:14px;padding:10px 12px;border:1px solid var(--zoloto);border-radius:10px;background:rgba(243,146,0,.12);';
+      condBox.style.cssText = 'margin-top:14px;padding:10px 12px;border:1px solid var(--zoloto);border-radius:10px;background:rgba(184,146,74,.14);';
       var condTitle = document.createElement('p');
       condTitle.className = 'card-title';
       condTitle.style.cssText = 'margin:0 0 4px;color:var(--zoloto);';
@@ -3719,7 +3793,7 @@ function statsChartColors(){
   var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
   return {
     text: isDark ? '#F1F0EC' : '#1F1F1F',
-    accent: isDark ? '#F29A00' : '#F39200',
+    accent: isDark ? '#CFAA62' : '#9C742B',
     grid: isDark ? 'rgba(240,238,230,0.08)' : 'rgba(31,31,31,0.08)'
   };
 }
