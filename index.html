@@ -983,6 +983,69 @@ html[data-theme="light"]{
 #screen-home .row-card .row-title{font-weight:600;letter-spacing:.04em;}
 header.topbar h1{letter-spacing:.07em;}
 header.topbar p{letter-spacing:.09em;}
+
+/* ===== «Жар» (веб 2.18): антрацит + насичений помаранчевий з неоновим світінням. Гасло: «Народжені в боях» ===== */
+:root{
+  --zoloto:#FF7A1A;
+  --zoloto-bright:#FF9440;
+  --zoloto-muted:#EE8F32;
+  --zoloto-on:#140D05;
+  --bg:#0C0D0F;
+  --surface-1:#17181B;
+  --surface-2:#1E2024;
+  --header-grad-a:#1C1D21;
+  --header-grad-b:#121316;
+  --border:rgba(255,255,255,.12);
+  --border-soft:rgba(255,255,255,.07);
+  --fx-top:#1F2125; --fx-mid:#181A1D; --fx-bot:#131417;
+  --fx-edge:rgba(255,255,255,.08);
+  --fx-hair:rgba(255,255,255,.08);
+  --fx-card:inset 0 1px 0 var(--fx-edge), 0 8px 20px rgba(0,0,0,.45);
+  --fx-flat:inset 0 1px 0 rgba(255,255,255,.05), 0 5px 12px rgba(0,0,0,.35);
+  --fx-b1:#FF9A3C; --fx-b2:#FF7A1A; --fx-b3:#E85F00;
+  --fx-btn-glow:inset 0 1px 0 rgba(255,225,190,.55), inset 0 -1px 0 rgba(120,40,0,.35), 0 1px 0 rgba(0,0,0,.6), 0 6px 22px rgba(255,122,26,.40), 0 10px 18px rgba(0,0,0,.40);
+  --fx-key-on:inset 0 1px 0 rgba(255,225,190,.50), inset 0 -1px 0 rgba(120,40,0,.30), 0 1px 0 rgba(0,0,0,.6), 0 4px 14px rgba(255,122,26,.38);
+  --fx-glow:rgba(255,122,26,.65);
+  --fx-head:0 0 14px rgba(255,122,26,.55), 0 2px 8px rgba(255,122,26,.35), 0 8px 18px rgba(0,0,0,.50);
+  --fx-nav-bg:linear-gradient(180deg, #1F2125 0%, #121316 100%);
+  --fx-hero-bg:linear-gradient(180deg,#26282D 0%,#16171B 100%);
+  --fx-hero-border:rgba(255,122,26,.50);
+  --fx-hero-top:rgba(255,170,90,.55);
+  --fx-hero-sh:inset 0 1px 0 rgba(255,190,120,.18), 0 0 22px rgba(255,106,0,.16), 0 12px 26px rgba(0,0,0,.50);
+  --fx-icon-fx:drop-shadow(0 0 6px rgba(255,122,26,.55));
+  --fx-trident-fill:#2B2D33;
+  --fx-app-bg:radial-gradient(120% 40% at 50% 0%, rgba(255,106,0,.10) 0%, rgba(255,106,0,0) 60%), radial-gradient(100% 26% at 50% 94%, rgba(255,90,0,.10) 0%, rgba(255,90,0,0) 70%), var(--bg);
+}
+html[data-theme="light"]{
+  --zoloto:#E8650A;
+  --zoloto-bright:#FF7A1A;
+  --zoloto-muted:#B85A10;
+  --zoloto-on:#140D05;
+  --fx-hair:rgba(120,100,50,.20);
+  --fx-b1:#FF9A44; --fx-b2:#F27A14; --fx-b3:#D9600A;
+  --fx-btn-glow:inset 0 1px 0 rgba(255,225,190,.60), inset 0 -1px 0 rgba(120,40,0,.25), 0 1px 0 rgba(120,50,0,.40), 0 8px 18px rgba(232,101,10,.32);
+  --fx-key-on:inset 0 1px 0 rgba(255,225,190,.60), inset 0 -1px 0 rgba(120,40,0,.22), 0 1px 0 rgba(120,50,0,.40), 0 4px 12px rgba(232,101,10,.30);
+  --fx-glow:rgba(232,101,10,.45);
+  --fx-head:0 0 12px rgba(232,101,10,.40), 0 2px 8px rgba(232,101,10,.25), 0 8px 16px rgba(70,60,15,.18);
+  --fx-nav-bg:linear-gradient(180deg, #F6F2E6 0%, #DDD8C3 100%);
+  --fx-hero-border:rgba(232,101,10,.45);
+  --fx-hero-top:rgba(255,255,255,.95);
+  --fx-hero-sh:inset 0 1px 0 rgba(255,255,255,.9), 0 0 16px rgba(232,101,10,.14), 0 12px 24px rgba(70,60,15,.20);
+  --fx-icon-fx:drop-shadow(0 1px 2px rgba(232,101,10,.35));
+  --fx-app-bg:radial-gradient(120% 40% at 50% 0%, rgba(255,140,40,.10) 0%, rgba(255,140,40,0) 60%), radial-gradient(100% 26% at 50% 94%, rgba(255,120,20,.08) 0%, rgba(255,120,20,0) 70%), var(--bg);
+}
+
+/* Іконки: свічення в кольорі акценту */
+#screen-home .tile svg,
+#screen-home .row-card .icon-wrap svg,
+#screen-home .info-card .icon-wrap svg,
+#screen-stats .row-card .icon-wrap svg,
+#screen-more .row-card .icon-wrap svg,
+#screen-more .info-card .icon-wrap svg{filter:var(--fx-icon-fx);}
+
+/* Активна чипа років: те саме неонове свічення */
+#screen-stats .stats-chip.active{box-shadow:inset 0 1px 0 rgba(255,225,190,.50), 0 1px 0 rgba(0,0,0,.6), 0 3px 10px var(--fx-glow);}
+html[data-theme="light"] #screen-stats .stats-chip.active{box-shadow:inset 0 1px 0 rgba(255,225,190,.60), 0 1px 0 rgba(120,50,0,.40), 0 3px 9px var(--fx-glow);}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -1120,7 +1183,7 @@ header.topbar p{letter-spacing:.09em;}
 
     <!-- HOME -->
     <section class="screen active" id="screen-home">
-      <div class="card" id="update-banner" style="display:none;border-color:var(--zoloto);background:rgba(184,146,74,0.14);align-items:flex-start;gap:12px;">
+      <div class="card" id="update-banner" style="display:none;border-color:var(--zoloto);background:rgba(255,122,26,0.12);align-items:flex-start;gap:12px;">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--zoloto)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:0;"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5 5-5"/><path d="M12 4v12"/></svg>
         <div style="flex:1;min-width:0;">
           <p style="margin:0 0 4px;font-size:14px;font-weight:600;color:var(--text-primary);">Вийшла нова версія застосунку</p>
@@ -1547,7 +1610,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.17';
+var APP_WEB_VERSION = '2.18';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
@@ -3689,7 +3752,7 @@ function renderRefDetail(awardName){
 
     if (data.conditions) {
       var condBox = document.createElement('div');
-      condBox.style.cssText = 'margin-top:14px;padding:10px 12px;border:1px solid var(--zoloto);border-radius:10px;background:rgba(184,146,74,.14);';
+      condBox.style.cssText = 'margin-top:14px;padding:10px 12px;border:1px solid var(--zoloto);border-radius:10px;background:rgba(255,122,26,.12);';
       var condTitle = document.createElement('p');
       condTitle.className = 'card-title';
       condTitle.style.cssText = 'margin:0 0 4px;color:var(--zoloto);';
@@ -3857,7 +3920,7 @@ function statsChartColors(){
   var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
   return {
     text: isDark ? '#F1F0EC' : '#1F1F1F',
-    accent: isDark ? '#CFAA62' : '#9C742B',
+    accent: isDark ? '#FF8A2A' : '#E8650A',
     grid: isDark ? 'rgba(240,238,230,0.08)' : 'rgba(31,31,31,0.08)'
   };
 }
