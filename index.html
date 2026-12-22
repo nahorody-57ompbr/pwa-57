@@ -1228,6 +1228,10 @@ header.topbar h1{letter-spacing:.03em;}
   font-weight:700;
   letter-spacing:0.01em;
 }
+
+/* Кнопки PDF/XLSX: рамка помаранчева по всьому периметру (світла верхня кромка для них не підходить) */
+#screen-stats .btn-outline,
+#screen-more .btn-outline{border-color:var(--zoloto);}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -1792,7 +1796,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.25';
+var APP_WEB_VERSION = '2.26';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
