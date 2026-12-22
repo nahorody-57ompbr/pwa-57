@@ -1242,6 +1242,9 @@ header.topbar h1{letter-spacing:.03em;}
 }
 .card-title{font-size:11px;letter-spacing:.10em;}
 .welcome-card .eyebrow{font-size:11px;letter-spacing:.10em;}
+
+/* Блок «Довідково» тієї ж висоти, що й рядок «Документи» (в оригіналі відступи були різні: 16px проти 12.8px) */
+#screen-home .info-card{padding:12.8px 16px;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -1806,7 +1809,7 @@ function offerInstallIfAvailable(){
 
 // ---------- Налаштування API ----------
 // Версія веб-частини: змінюється разом із CACHE_NAME у sw.js
-var APP_WEB_VERSION = '2.28';
+var APP_WEB_VERSION = '2.29';
 
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbwJktVQ9C6kpWi8oVb3lSk8CGDxqwkh35x6JwnQgEemlP0ky8qtgK30ZzDseDY9LSXK/exec';
 const AUTH_STORAGE_KEY = 'nagorody_auth';
